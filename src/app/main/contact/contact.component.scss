@@ -11,12 +11,19 @@
     gap: 16px;
     text-align: center;
 
+    .contact-email,
+    .social-icon {
+        width: 275px;
+        max-width: 100%;
+    }
+
     .px-btn i {
         margin: 0 8px 0 0;
     }
 
     .social-icon {
-        gap: 8px;
+        justify-content: space-evenly;
+        gap: 0;
 
         a {
             margin-right: 0;

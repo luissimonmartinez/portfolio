@@ -7,8 +7,8 @@
             <ng-template carouselSlide *ngFor="let item of works">
                 <div class="project-box">
                     <div class="project-media">
-                        <img [src]="item.image" title="" alt="">
-                        <a class="gallery-link" [href]="item.image" data-title="Caption for image 1" data-lightbox="services"><i class="bi-plus"></i></a>
+                        <img [src]="item.image" [alt]="item.client">
+                        <a class="gallery-link" [href]="item.image" [attr.data-title]="item.client" data-lightbox="services"><i class="bi-plus"></i></a>
                     </div>
                     <div class="project-body">
                         <div class="text">
@@ -16,8 +16,25 @@
                             <span>{{item.typeWork}}</span>
                         </div>
                         <div class="link">
-                            <a class="p-link px_modal" data-bs-toggle="modal" data-bs-target="#project_1"><i class="bi-arrow-right"></i> </a>
+                            <a class="p-link px_modal" role="button" [attr.aria-label]="'Ver detalles de ' + item.client" data-bs-toggle="modal" data-bs-target="#project-details" (click)="selectedWork = item"><i class="bi-arrow-right"></i> </a>
                         </div>
+                    </div>
+                </div>
+            </ng-template>
+            <ng-template carouselSlide>
+                <div class="project-box project-invitation">
+                    <div class="project-media project-invitation-media">
+                        <div class="project-invitation-content">
+                            <i class="bi bi-chat-square-text" aria-hidden="true"></i>
+                            <h3>¿Tienes un proyecto en mente?</h3>
+                            <p>Cuéntame tu idea y creemos una experiencia web moderna, funcional y adaptada a tu negocio.</p>
+                        </div>
+                    </div>
+                    <div class="project-body project-invitation-body">
+                        <a class="project-contact-link" href="#contactus">
+                            <span>Hablemos de tu proyecto</span>
+                            <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                        </a>
                     </div>
                 </div>
             </ng-template>
@@ -25,7 +42,7 @@
     </div>
 </div>
 
-<div class="modal fade" id="project_1" tabindex="-1" aria-labelledby="project_1" aria-hidden="true">
+<div class="modal fade" id="project-details" tabindex="-1" aria-labelledby="project-details-title" aria-hidden="true">
     <div class="modal-dialog px-modal">
         <div class="modal-content">
             <div class="modal-body">
@@ -33,28 +50,29 @@
                 <div class="single-project-box">
                     <div class="row align-items-start">
                         <div class="col-lg-6">
-                            <img class="border" src="assets/img/etnica-admin.png" title="" alt="">
+                            <img class="border" [src]="selectedWork.detailImage" [alt]="selectedWork.client">
                         </div>
                         <div class="col-lg-6 pt-4 pt-lg-0">
-                            <h4>Etnica Eco-Friendly</h4>
-                            <p class="mb-3">Sitio web con galería de fotos, carta diaria, chat para consultas, pedidos y reservaciones con envío automático de correos.</p>
-                            <p>Implementado en Firebase:</p>
-                            <ul>
-                                <li>Hosting para el despliegue.</li>
-                                <li>Storage para imágenes.</li>
-                                <li>Database para la carta.</li>
-                                <li>Functions para notificaciones por e-mail.</li>
-                                <li>Authentication: control de acceso para la administración del sitio.</li>
+                            <h4 id="project-details-title">{{selectedWork.client}}</h4>
+                            <p class="mb-3">{{selectedWork.description}}</p>
+                            <p *ngIf="selectedWork.features.length">{{selectedWork.featuresTitle}}</p>
+                            <ul *ngIf="selectedWork.features.length">
+                                <li *ngFor="let feature of selectedWork.features">{{feature}}</li>
                             </ul>
                             <div class="about-content">
                                 <ul>
                                     <li class="d-flex">
                                         <span class="col-4 col-lg-3">Stack:</span>
-                                        <span>Angular, Firebase, GitHub, Bootstrap</span>
+                                        <span>{{selectedWork.technologyStack}}</span>
                                     </li>
                                     <li class="d-flex">
                                         <span class="col-4 col-lg-3">URL:</span>
-                                        <span><a target="_blank" href="https://etnica-restaurant.web.app">https://etnica-restaurant.web.app</a></span>
+                                        <span>
+                                            <a *ngIf="selectedWork.url" [href]="selectedWork.url" target="_blank" rel="noopener noreferrer">
+                                                {{selectedWork.url}}
+                                            </a>
+                                            <span *ngIf="!selectedWork.url">Pendiente</span>
+                                        </span>
                                     </li>
                                 </ul>
                             </div>

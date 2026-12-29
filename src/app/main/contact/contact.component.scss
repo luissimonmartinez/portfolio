@@ -1,0 +1,25 @@
+.contact-content {
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+.contact-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    gap: 16px;
+    text-align: center;
+
+    .px-btn i {
+        margin: 0 8px 0 0;
+    }
+
+    .social-icon {
+        gap: 8px;
+
+        a {
+            margin-right: 0;
+        }
+    }
+}

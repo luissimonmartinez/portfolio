@@ -3,6 +3,22 @@ h6 {
     text-transform: uppercase;
 }
 
+:host {
+    display: block;
+}
+
 .px-btn {
     cursor: pointer !important;
+}
+
+.hs-banner img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+@media (min-width: 1201px) {
+    :host {
+        padding-bottom: clamp(40px, 4vw, 64px);
+    }
 }
